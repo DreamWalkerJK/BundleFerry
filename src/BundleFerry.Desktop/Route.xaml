@@ -1,0 +1,41 @@
+<UserControl x:Class="BundleFerry.Desktop.Route" Focusable="False"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Viewbox Stretch="Uniform" MaxHeight="154" Margin="0,2,0,0">
+        <Canvas Width="360" Height="146">
+            <Canvas.Resources>
+                <Style TargetType="Path">
+                    <Setter Property="StrokeLineJoin" Value="Round"/>
+                    <Setter Property="StrokeStartLineCap" Value="Round"/>
+                    <Setter Property="StrokeEndLineCap" Value="Round"/>
+                </Style>
+            </Canvas.Resources>
+            <Path Fill="#DCE9F7" Data="M5 102 L90 65 159 105 71 142Z M219 110 L288 76 352 109 284 141Z"/>
+            <Path Stroke="#8FB4DE" StrokeThickness="2" StrokeDashArray="1 4" Data="M43 63 V33 L108 5 161 31 M219 39 L295 6 336 27 V66"/>
+            <Path Stroke="#B4CDE6" StrokeThickness="1.5" Data="M17 59 L17 69 M12 64 H22 M125 21 V31 M120 26 H130 M343 55 V65 M338 60 H348 M226 117 V127 M221 122 H231"/>
+            <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#5C93E5" Data="M35 38 L44 33 145 67 V107 L84 134 29 107 33 99Z"/>
+            <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#C6DCFF" Data="M35 38 L91 13 145 41 87 67Z"/>
+            <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#3878DD" Data="M87 67 L145 41 V106 L87 132Z"/>
+            <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#F8FCFF" Data="M35 38 L87 67 V132 L35 104Z"/>
+            <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#C5DDFF" Data="M35 80 L87 108 145 82 V103 L87 130 35 102Z M35 59 L87 87 145 61 V82 L87 109 35 81Z M35 38 L87 66 145 40 V61 L87 88 35 60Z"/>
+            <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#F5FBFF" Data="M35 80 L87 108 V130 L35 102Z M35 59 L87 87 V109 L35 81Z M35 38 L87 66 V88 L35 60Z"/>
+            <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#77A6ED" Data="M87 66 L145 40 V61 L87 88Z M87 88 L145 61 V82 L87 109Z M87 109 L145 82 V103 L87 130Z"/>
+            <Path Stroke="#16539F" StrokeThickness="3" Data="M57 61 L76 71 M57 82 L76 92 M57 103 L76 113"/>
+            <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#EEF7FF" Data="M35 38 L91 13 145 40 87 66Z"/>
+            <Path Stroke="#2365C4" StrokeThickness="3.5" Data="M70 38 L87 29 111 41 M70 38 L88 47"/>
+            <Path Fill="#2365C4" Data="M65 38 a5 3.5 0 1 0 10 0 a5 3.5 0 1 0 -10 0 M106 41 a5 3.5 0 1 0 10 0 a5 3.5 0 1 0 -10 0 M83 47 a5 3.5 0 1 0 10 0 a5 3.5 0 1 0 -10 0"/>
+            <Path Stroke="#078474" StrokeThickness="5" Data="M46 55 l1 0.5 M46 76 l1 .5 M46 97 l1 .5"/>
+            <Path x:Name="OutArrow" Stroke="#2169CE" StrokeThickness="3.4" Data="M159 76 L214 76 M204 66 L214 76 204 86"/>
+            <Path x:Name="InArrow" Stroke="#2169CE" StrokeThickness="3.4" Data="M159 76 L214 76 M169 66 L159 76 169 86" Visibility="Collapsed"/>
+            <Path Fill="#B6F3E6" Stroke="#0D685E" StrokeThickness="2.4" Data="M236 84 L297 54 331 72 V92 Q331 98 324 101 L272 127 Q266 130 260 127 L236 115 Q230 112 230 107 V94 Q230 87 236 84Z"/>
+            <Path Fill="#41BBA4" Stroke="#0D685E" StrokeThickness="2.4" Data="M266 107 L331 75 V92 Q331 98 324 101 L272 127 Q269 129 266 129Z"/>
+            <Path Fill="#D2FAEE" Stroke="#0D685E" StrokeThickness="2.4" Data="M236 84 L297 54 331 72 270 104 Q266 107 260 104 L235 92 Q228 88 236 84Z"/>
+            <Path Stroke="#0D685E" StrokeThickness="3.5" Data="M249 88 L260 93"/>
+            <Path Fill="#DDEBF5" Stroke="#254C70" StrokeThickness="2.4" Data="M298 55 L322 43 350 57 V72 L330 82 V72Z"/>
+            <Path Fill="#FAFDFF" Stroke="#254C70" StrokeThickness="2.4" Data="M298 55 L321 43 350 57 327 69Z"/>
+            <Path Stroke="#254C70" StrokeThickness="3.6" Data="M317 54 L321 52 M328 60 L332 58"/>
+            <Path Stroke="#078474" StrokeThickness="2.5" Data="M266 78 L286 68 M278 76 L283 79 291 75"/>
+            <Path Stroke="#078474" StrokeThickness="5" Data="M265 78h1 M287 68h1 M292 75h1"/>
+        </Canvas>
+    </Viewbox>
+</UserControl>

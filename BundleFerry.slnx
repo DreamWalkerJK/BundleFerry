@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/BundleFerry.Core/BundleFerry.Core.csproj" />
+  <Project Path="src/BundleFerry.Desktop/BundleFerry.Desktop.csproj" />
+  <Project Path="tests/BundleFerry.Tests/BundleFerry.Tests.csproj" />
+  <Project Path="tests/BundleFerry.Smoke/BundleFerry.Smoke.csproj" />
+</Solution>

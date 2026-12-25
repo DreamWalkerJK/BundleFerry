@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.idea/
+artifacts/
+TestResults/
+*.user
+*.suo
+*.bundle
+*.bundle.sha256
+*.partial
+*.zip
+.env

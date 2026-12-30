@@ -12,17 +12,6 @@ namespace BundleFerry.Desktop;
 
 public partial class MainWindow : Window
 {
-    private CancellationTokenSource? work;
-    private bool canCancel;
-    private bool ready;
-    private bool updating;
-    private string? folder;
-    private string? error;
-    private ExportPlan? plan;
-    private Preview? preview;
-    private BranchInfo? branch;
-    private Repository? repository;
-    private bool Importing => ImportTab.IsChecked == true;
     private static Visibility Show(bool condition) => condition ? Visibility.Visible : Visibility.Collapsed;
     private static string Input(TextBox box) => box.Text.Trim().Trim('"');
 
@@ -63,31 +52,11 @@ public partial class MainWindow : Window
         DetailButton.Visibility = Show(failure);
     }
 
-    private async Task Run<T>(string label, Func<Ferry, T> operation, Action<T> completed, bool cancel = true)
+    private void ShowBusy(bool busy, bool cancel)
     {
-        if (work is not null) return;
-        using var source = new CancellationTokenSource();
-        work = source;
-        canCancel = cancel;
-        Workspace.IsEnabled = false;
-        BusyBar.Visibility = Visibility.Visible;
+        Workspace.IsEnabled = !busy;
+        BusyBar.Visibility = Show(busy);
         Stop.Visibility = Show(cancel);
-        Status(label);
-        try
-        {
-            var result = await Task.Run(() => operation(new Ferry(source.Token)));
-            Status("已就绪");
-            completed(result);
-        }
-        catch (OperationCanceledException) { Status("已取消操作"); }
-        catch (Exception ex) { Status(ex.Message, true); }
-        finally
-        {
-            work = null;
-            BusyBar.Visibility = Stop.Visibility = Visibility.Collapsed;
-            Workspace.IsEnabled = true;
-            UpdateButton();
-        }
     }
 
     private void CancelClick(object sender, RoutedEventArgs e) => work?.Cancel();
@@ -121,31 +90,10 @@ public partial class MainWindow : Window
         Status("已就绪");
     }
 
-    private void UpdateButton()
+    private void ShowRecheck(bool visible)
     {
-        if (!ready) return;
-        ResetPreview.Visibility = Show(Importing && preview is not null);
-        ActionNote.Visibility = Show(!Importing || preview is null);
-        ActionButton.IsEnabled = !Importing || preview?.Obstacle is null;
-        if (Importing)
-        {
-            ActionNote.Text = "预览不会修改目标仓库";
-            ActionButton.Content = preview?.Mode switch
-            {
-                Integration.Initialize => "创建本地仓库",
-                Integration.Conflicts => "保存为待合并分支",
-                Integration.UpToDate => "记录同步进度",
-                Integration.NewBranch => "新建本地分支",
-                Integration.FastForward => "确认快进",
-                Integration.Merge => "确认合并",
-                _ => "预览同步包"
-            };
-            return;
-        }
-        ActionNote.Text = plan is null ? "支持拖放文件夹和同步包" : $"本次将导出 {plan.Count:N0} 个提交";
-        ActionButton.Content = Input(SourceBox).Length == 0 ? "选择本地仓库" :
-            repository is null ? "读取分支" : plan is null ? "更新预览" :
-            Input(OutputBox).Length == 0 ? "选择保存位置" : "导出同步包";
+        ResetPreview.Visibility = Show(visible);
+        ActionNote.Visibility = Show(!visible);
     }
 
     private void ClearSummary()
@@ -185,19 +133,7 @@ public partial class MainWindow : Window
         return picker.ShowDialog(owner) == true ? picker.FolderName : null;
     }
 
-    private async void ActionClick(object sender, RoutedEventArgs e)
-    {
-        if (Importing)
-        {
-            if (preview is null) await InspectPackage();
-            else await ApplyPackage(preview);
-        }
-        else if (Input(SourceBox).Length == 0) await ChooseRepository();
-        else if (repository is null) await ReadRepository();
-        else if (plan is null) await UpdatePlan();
-        else if (Input(OutputBox).Length == 0) ChooseOutput();
-        else await SavePackage(plan);
-    }
+    private async void ActionClick(object sender, RoutedEventArgs e) => await ExecuteAction();
 
     private void DragOverWindow(object sender, DragEventArgs e)
     {
@@ -211,20 +147,6 @@ public partial class MainWindow : Window
         e.Handled = true;
         if (work is null && e.Data.GetData(DataFormats.FileDrop) is string[] { Length: 1 } files)
             await HandlePath(files[0]);
-    }
-
-    private async Task HandlePath(string path)
-    {
-        if (Directory.Exists(path))
-        {
-            if (Importing) TargetBox.Text = path;
-            else { SourceBox.Text = path; await ReadRepository(); }
-        }
-        else if (path.EndsWith(".bundle", StringComparison.OrdinalIgnoreCase))
-        {
-            ImportTab.IsChecked = true;
-            BundleBox.Text = path;
-        }
     }
 
     private void DetailClick(object sender, RoutedEventArgs e) => Info("操作详情", error ?? "");

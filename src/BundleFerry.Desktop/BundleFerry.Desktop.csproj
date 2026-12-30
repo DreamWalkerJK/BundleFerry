@@ -3,11 +3,13 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>BundleFerry</AssemblyName>
     <ApplicationIcon>Ferry.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="BundleFerry.Smoke" />
+    <Compile Include="../BundleFerry.Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
     <ProjectReference Include="../BundleFerry.Core/BundleFerry.Core.csproj" />
   </ItemGroup>
 </Project>

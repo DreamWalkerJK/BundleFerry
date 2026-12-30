@@ -1,9 +1,7 @@
-using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using BundleFerry.Core;
 
 namespace BundleFerry.Desktop;
 
@@ -47,50 +45,15 @@ public partial class MainWindow
         ClearSummary();
     }
 
-    private async Task ReadRepository()
+    private void ShowSourceState(bool dirty)
     {
-        var path = Input(SourceBox);
-        var previous = BranchList.SelectedItem as string;
-        ResetSource();
-        await Run("正在读取本地仓库…", f => f.Inspect(path), repo =>
-        {
-            repository = repo;
-            SourceHint.Text = repo.Dirty ? "有未提交的改动，这些文件不会进入同步包。" : "工作区干净，已读取本地分支。";
-            SourceHint.Foreground = repo.Dirty ? Brushes.SaddleBrown : (Brush)FindResource("Teal");
-            updating = true;
-            BranchList.ItemsSource = repo.Branches;
-            BranchList.SelectedItem = previous is not null && repo.Branches.Contains(previous) ? previous :
-                repo.Branches.Contains(repo.Current) ? repo.Current : repo.Branches[0];
-            BranchHint.Visibility = Visibility.Collapsed;
-            BranchList.IsEnabled = true;
-            updating = false;
-        });
-        if (repository is not null) await ReadBranch();
+        SourceHint.Foreground = dirty ? Brushes.SaddleBrown : (Brush)FindResource("Teal");
+        BranchHint.Visibility = Visibility.Collapsed;
     }
 
     private async void BranchChanged(object sender, SelectionChangedEventArgs e)
     {
         if (ready && !updating) await ReadBranch();
-    }
-
-    private async Task ReadBranch()
-    {
-        if (repository is null || BranchList.SelectedItem is not string selected) return;
-        branch = null;
-        plan = null;
-        ClearSummary();
-        string path = repository.Path;
-        await Run("正在比较对端进度…", f => f.Describe(path, selected), info =>
-        {
-            updating = true;
-            branch = info;
-            BaseBox.Text = info.Peer ?? "";
-            if (info.Pending is > 0) Incremental.IsChecked = true;
-            else Full.IsChecked = true;
-            updating = false;
-            ShowKind();
-        });
-        if (branch is not null) await UpdatePlan();
     }
 
     private void ShowKind()
@@ -125,56 +88,17 @@ public partial class MainWindow
 
     private async void BaseClick(object sender, RoutedEventArgs e) => await UpdatePlan();
 
-    private async Task UpdatePlan()
-    {
-        if (repository is null || branch is null) { await ReadRepository(); return; }
-        var basis = Incremental.IsChecked == true ? Input(BaseBox) : null;
-        string path = repository.Path;
-        string selected = branch.Branch;
-        plan = null;
-        ClearSummary();
-        await Run("正在生成提交预览…", f => f.Plan(path, selected, basis), DisplayPlan);
-    }
-
-    private void DisplayPlan(ExportPlan next)
-    {
-        plan = next;
-        string label = next.Base is null ? "完整包" : "增量包";
-        var range = next.Base is null ? $"最新提交  {next.Tip[..9]}" : $"提交范围  {next.Base[..9]} → {next.Tip[..9]}";
-        Display(next.Branch, $"{label}，共 {next.Count:N0} 个提交\n{range}",
-            next.Base is null ? "可在空文件夹还原" : $"接收端需包含 {next.Base[..9]}", next.Revisions);
-    }
-
-    private void OutputClick(object sender, RoutedEventArgs e) => ChooseOutput();
-    private void ChooseOutput()
+    private async void OutputClick(object sender, RoutedEventArgs e) => await ChooseOutput();
+    private Task ChooseOutput()
     {
         var selected = SelectFolder(this, "保存同步包和校验文件", Input(OutputBox));
         if (selected is not null) OutputBox.Text = selected;
+        return Task.CompletedTask;
     }
 
     private void OutputEdited(object sender, TextChangedEventArgs e)
     {
         if (ready && !Importing && plan is not null) DisplayPlan(plan);
         UpdateButton();
-    }
-
-    private static string FileNameFor(ExportPlan next)
-    {
-        var prefix = Path.GetFileName(next.Repository) + "-" + next.Branch;
-        foreach (char c in Path.GetInvalidFileNameChars()) prefix = prefix.Replace(c, '-');
-        string kind = next.Base is null ? "full" : "delta";
-        if (prefix.Length > 80) prefix = prefix[..(char.IsHighSurrogate(prefix[79]) ? 79 : 80)];
-        return $"{prefix}-{kind}-{DateTime.Now:yyyyMMdd-HHmmss}-{next.Tip[..9]}.bundle";
-    }
-
-    private async Task SavePackage(ExportPlan next)
-    {
-        var output = Input(OutputBox);
-        await Run("正在打包提交并校验文件…", f => f.Export(next, Path.Combine(output, FileNameFor(next))), result =>
-        {
-            Display("同步包已保存", $"{Path.GetFileName(result.Path)}\n{Size(result.Size)}，共 {next.Count:N0} 个提交\n\n请将 .bundle 和 .sha256 一起带到另一台电脑。",
-                "已生成 SHA-256 校验文件", next.Revisions, reveal: output);
-            Log("导出", next.Repository, next.Branch, next.Tip, result.Path);
-        });
     }
 }

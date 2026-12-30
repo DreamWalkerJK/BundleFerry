@@ -43,6 +43,13 @@ internal sealed class Git(string path, CancellationToken cancellation = default)
         };
         foreach (string key in start.Environment.Keys.Where(k => k.StartsWith("GIT_", StringComparison.OrdinalIgnoreCase)).ToArray())
             start.Environment.Remove(key);
+        // Git starts child commands such as "git pack-objects" through PATH.
+        if (OperatingSystem.IsLinux())
+        {
+            string bin = System.IO.Path.GetDirectoryName(start.FileName)!;
+            start.Environment.TryGetValue("PATH", out string? search);
+            start.Environment["PATH"] = string.IsNullOrEmpty(search) ? bin : bin + System.IO.Path.PathSeparator + search;
+        }
         start.Environment["LC_ALL"] = "C";
         start.Environment["GIT_TERMINAL_PROMPT"] = "0";
         start.Environment["GIT_ALLOW_PROTOCOL"] = "file";
@@ -62,7 +69,7 @@ internal sealed class Git(string path, CancellationToken cancellation = default)
         }
         catch (Win32Exception e)
         {
-            throw new SyncException($"无法启动 Git。请安装 Git for Windows，或将 MinGit 放在程序旁。{e.Message}");
+            throw new SyncException($"无法启动 Git。{GitInstallation.Hint}\n{e.Message}");
         }
         process.StandardInput.Close();
         using var registration = Cancellation.Register(() =>
@@ -81,6 +88,9 @@ internal sealed class Git(string path, CancellationToken cancellation = default)
 
 public static class GitInstallation
 {
+    internal static string Hint => OperatingSystem.IsWindows()
+        ? "请安装 Git for Windows 2.39+，或把 MinGit 解压到程序旁的 MinGit 文件夹。"
+        : "请安装离线版 BundleFerry，或将可执行的 Git 2.39+ 加入 PATH。";
     private static readonly Lazy<string> Location = new(Find);
     internal static string Executable => Location.Value;
     public static string Version()
@@ -102,8 +112,12 @@ public static class GitInstallation
                 .Append(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Git", "cmd"))
                 .Append(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Git", "cmd"));
         }
+        else if (OperatingSystem.IsLinux())
+        {
+            paths = paths.Prepend(Path.Combine(AppContext.BaseDirectory, "git", "bin"));
+        }
         return paths.Select(p => p.Trim('"')).Where(Path.IsPathFullyQualified)
             .Select(p => Path.Combine(p, exe)).FirstOrDefault(File.Exists)
-            ?? throw new SyncException("未找到 Git。请安装 Git for Windows 2.39+，或把 MinGit 解压到程序旁的 MinGit 文件夹。");
+            ?? throw new SyncException("未找到 Git。" + Hint);
     }
 }

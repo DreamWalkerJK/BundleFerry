@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>BundleFerry.Linux</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <AvaloniaVersion>12.1.2</AvaloniaVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../BundleFerry.Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
+    <ProjectReference Include="../BundleFerry.Core/BundleFerry.Core.csproj" />
+    <PackageReference Include="Avalonia.X11" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.HarfBuzz" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <AvaloniaResource Include="bundleferry.png" />
+    <InternalsVisibleTo Include="BundleFerry.Linux.Smoke" />
+  </ItemGroup>
+</Project>

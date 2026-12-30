@@ -1,0 +1,328 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="using:BundleFerry.Core"
+        x:Class="BundleFerry.Desktop.MainWindow"
+        Title="BundleFerry · 离线代码同步" Icon="/bundleferry.png"
+        Width="1056" Height="728" MinWidth="760" MinHeight="490"
+        WindowStartupLocation="CenterScreen" DragDrop.AllowDrop="True"
+        Background="White" Foreground="#132D49" FontSize="14"
+        FontFamily="Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Muted">#506987</SolidColorBrush>
+        <SolidColorBrush x:Key="Pale">#F3F7FC</SolidColorBrush>
+        <SolidColorBrush x:Key="Line">#DFE6EF</SolidColorBrush>
+        <SolidColorBrush x:Key="Teal">#08786B</SolidColorBrush>
+        <SolidColorBrush x:Key="Blue">#155FD0</SolidColorBrush>
+    </Window.Resources>
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="MinHeight" Value="39"/>
+            <Setter Property="Padding" Value="18,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CDD9E8"/>
+            <Setter Property="Foreground" Value="#132D49"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.light">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{StaticResource Blue}"/>
+            <Setter Property="MinHeight" Value="25"/>
+            <Setter Property="Padding" Value="8,3"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style Selector="Button.primary">
+            <Setter Property="MinWidth" Value="152"/>
+            <Setter Property="MinHeight" Value="44"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Background" Value="{StaticResource Blue}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#104FAF"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="TextBox, ComboBox">
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="MinHeight" Value="40"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="BorderBrush" Value="#C9D8E9"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ComboBox:disabled /template/ Border#Background">
+            <Setter Property="Background" Value="#F3F7FC"/>
+            <Setter Property="BorderBrush" Value="#CDD9E8"/>
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="LineHeight" Value="21"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+        <Style Selector="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,6"/>
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" BorderThickness="1" CornerRadius="6"
+                            BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="RadioButton:pointerover">
+            <Setter Property="Background" Value="#F3F7FC"/>
+        </Style>
+        <Style Selector="RadioButton:checked">
+            <Setter Property="Foreground" Value="#075BCB"/>
+            <Setter Property="Background" Value="#E8F2FF"/>
+            <Setter Property="BorderBrush" Value="#A5C9FF"/>
+        </Style>
+        <Style Selector="RadioButton:focus-visible">
+            <Setter Property="BorderBrush" Value="#155FD0"/>
+        </Style>
+        <Style Selector="Path">
+            <Setter Property="StrokeLineCap" Value="Round"/>
+            <Setter Property="StrokeJoin" Value="Round"/>
+        </Style>
+    </Window.Styles>
+    <Grid RowDefinitions="68,*,Auto" Background="White">
+        <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="28,0,20,0">
+            <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto">
+                <Image Width="37" Height="37" Source="/bundleferry.png"/>
+                <TextBlock Grid.Column="1" Text="BundleFerry" VerticalAlignment="Center" FontSize="23" FontWeight="Bold" Margin="12,0,0,0"/>
+                <Border Grid.Column="2" Width="1" Height="18" Background="{StaticResource Line}" Margin="17,0"/>
+                <TextBlock Grid.Column="3" Text="离线代码同步" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+                <Button Grid.Column="4" Classes="light" Click="HistoryClick" Foreground="{StaticResource Muted}" Margin="0,0,12,0">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <Path Stroke="#506987" StrokeThickness="1.5" VerticalAlignment="Center" Data="M2 7 A7 7 0 1 1 2.6 12 M1 3 V7 H5 M9 4 V9 L12 11"/>
+                        <TextBlock Text="同步记录"/>
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="5" Classes="light" Click="HelpClick" Foreground="{StaticResource Muted}">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <Path Stroke="#506987" StrokeThickness="1.5" VerticalAlignment="Center" Data="M1 5 C1 0 9 0 9 5 Q9 7 7 8 Q5 9 5 11 M5 14 V14.5"/>
+                        <TextBlock Text="使用说明"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1" x:Name="Workspace">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="57*"/>
+                <ColumnDefinition Width="43*"/>
+            </Grid.ColumnDefinitions>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" x:Name="Fields">
+                    <StackPanel Margin="30,22,30,14">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <RadioButton x:Name="ExportTab" GroupName="Direction" IsChecked="True" AutomationProperties.Name="导出同步包">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Stroke="{Binding Foreground, ElementName=ExportTab}" StrokeThickness="1.6" Data="M2 2 H14 M8 17 V6 M3 11 L8 6 13 11" Margin="0,0,9,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="导出同步包" FontSize="15"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="ImportTab" GroupName="Direction" Margin="6,0,0,0" IsCheckedChanged="ModeChanged" AutomationProperties.Name="导入同步包">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Stroke="{Binding Foreground, ElementName=ImportTab}" StrokeThickness="1.6" Data="M2 17 H14 M8 2 V13 M3 8 L8 13 13 8" Margin="0,0,9,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="导入同步包" FontSize="15"/>
+                                </StackPanel>
+                            </RadioButton>
+                        </StackPanel>
+                        <StackPanel x:Name="ExportForm">
+                            <DockPanel Margin="0,0,0,6">
+                                <TextBlock Text="本地仓库" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <Button Content="刷新分支" Classes="light" Click="RefreshClick" MinHeight="25" Margin="0,0,-7,0" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="浏览" Click="SourceClick" Margin="9,0,0,0" AutomationProperties.Name="选择本地仓库"/>
+                                <TextBox x:Name="SourceBox" PlaceholderText="拖入仓库文件夹，或输入路径后按回车" AutomationProperties.Name="仓库路径" TextChanging="SourceEdited" KeyDown="SourceKey"/>
+                            </DockPanel>
+                            <TextBlock x:Name="SourceHint" Classes="hint" Margin="0,6,0,14" Text="只导出已提交的代码，工作区修改请先提交。"/>
+                            <TextBlock Text="导出分支" Classes="label"/>
+                            <Grid Margin="0,0,0,16">
+                                <ComboBox x:Name="BranchList" IsEnabled="False" SelectionChanged="BranchChanged" AutomationProperties.Name="导出分支"/>
+                                <TextBlock x:Name="BranchHint" VerticalAlignment="Center" Text="选择仓库后读取本地分支" Foreground="#728399" Margin="12,0,32,0" IsHitTestVisible="False"/>
+                            </Grid>
+                            <TextBlock Text="打包方式" Classes="label"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="Full" GroupName="ExportMode" Content="完整包" IsChecked="True"/>
+                                <RadioButton x:Name="Incremental" GroupName="ExportMode" Content="增量包" Margin="4,0,0,0" IsCheckedChanged="KindChanged"/>
+                            </StackPanel>
+                            <DockPanel x:Name="BasePanel" Margin="0,10,0,0" IsVisible="False">
+                                <Button DockPanel.Dock="Right" Content="更新预览" Margin="9,0,0,0" Click="BaseClick"/>
+                                <TextBox x:Name="BaseBox" TextChanging="BaseEdited" PlaceholderText="对端已有的提交 ID，至少 7 位" AutomationProperties.Name="增量基点" KeyDown="BaseKey"/>
+                            </DockPanel>
+                            <TextBlock x:Name="BaseHint" Classes="hint" Margin="0,6,0,14" Text="包含所选分支的全部历史，适合首次同步。"/>
+                            <TextBlock Text="保存到" Classes="label"/>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="浏览" Click="OutputClick" Margin="9,0,0,0" AutomationProperties.Name="选择保存位置"/>
+                                <TextBox x:Name="OutputBox" PlaceholderText="选择 U 盘或本地文件夹" AutomationProperties.Name="保存目录" TextChanging="OutputEdited"/>
+                            </DockPanel>
+                            <TextBlock x:Name="OutputHint" Classes="hint" Text="将生成 .bundle 和同名 .sha256 校验文件。" Margin="0,7,0,0"/>
+                        </StackPanel>
+                        <StackPanel x:Name="ImportForm" IsVisible="False">
+                            <TextBlock Text="同步包" Classes="label" Margin="0,4,0,8"/>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="浏览" Margin="9,0,0,0" Click="BundleClick" AutomationProperties.Name="选择同步包"/>
+                                <TextBox x:Name="BundleBox" PlaceholderText="拖入或选择 .bundle 文件" AutomationProperties.Name="同步包路径" TextChanging="ImportEdited"/>
+                            </DockPanel>
+                            <TextBlock Classes="hint" Text="同目录下的 .sha256 文件会自动参与校验。" Margin="0,7,0,23"/>
+                            <TextBlock Text="目标文件夹" Classes="label"/>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="浏览" Margin="9,0,0,0" Click="TargetClick" AutomationProperties.Name="选择目标文件夹"/>
+                                <TextBox x:Name="TargetBox" PlaceholderText="选择已有仓库或空文件夹" AutomationProperties.Name="目标路径" TextChanging="ImportEdited"/>
+                            </DockPanel>
+                            <TextBlock Classes="hint" Text="首次同步请选空文件夹，日常更新请选仓库根目录。" Margin="0,7,0,20"/>
+                            <Border x:Name="ImportBox" Background="{StaticResource Pale}" CornerRadius="7" Padding="18,15">
+                                <StackPanel>
+                                    <TextBlock x:Name="ImportTitle" Text="先预览，再写入" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="ImportNote" Text="将在临时目录校验同步包，比较两端提交并检查合并冲突。确认导入后才会更新本地仓库。" Classes="hint" Margin="0,7,0,0"/>
+                                    <Button x:Name="CopyAction" Classes="light" IsVisible="False" HorizontalAlignment="Left" Margin="-8,6,0,0" Content="复制详情" Click="CopyClick"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+                <Border Grid.Row="1" Padding="30,14,30,18" BorderBrush="#EDF1F6" BorderThickness="0,1,0,0">
+                    <DockPanel>
+                        <Button x:Name="ActionButton" DockPanel.Dock="Right" Classes="primary" Click="ActionClick" Content="选择本地仓库"/>
+                        <Button x:Name="ResetPreview" Content="重新预览" Classes="light" Click="ResetClick" IsVisible="False" HorizontalAlignment="Left"/>
+                        <TextBlock x:Name="ActionNote" Text="支持拖放文件夹和同步包" Classes="hint" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    </DockPanel>
+                </Border>
+            </Grid>
+            <Border Grid.Column="1" Background="{StaticResource Pale}" BorderBrush="#DFE6EF" BorderThickness="1,0,0,0" Padding="28,29,28,16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,13">
+                        <TextBlock x:Name="SideHeading" Text="传输预览" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="Direction" Text="本机 → U 盘" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{StaticResource Muted}" FontSize="13"/>
+                    </DockPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" x:Name="SideScroll">
+                        <Grid>
+                            <StackPanel x:Name="Welcome" Margin="0,15,0,0">
+                                <Viewbox Stretch="Uniform" MaxHeight="154" Margin="6,0,6,24">
+                                    <Canvas Width="360" Height="146">
+                                        <Path Fill="#DCE9F7" Data="M5 102 L90 65 159 105 71 142Z M219 110 L288 76 352 109 284 141Z"/>
+                                        <Path Stroke="#8FB4DE" StrokeThickness="2" StrokeDashArray="1,4" Data="M43 63 V33 L108 5 161 31 M219 39 L295 6 336 27 V66"/>
+                                        <Path Stroke="#B4CDE6" StrokeThickness="1.5" Data="M17 59 L17 69 M12 64 H22 M125 21 V31 M120 26 H130 M343 55 V65 M338 60 H348 M226 117 V127 M221 122 H231"/>
+                                        <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#5C93E5" Data="M35 38 L44 33 145 67 V107 L84 134 29 107 33 99Z"/>
+                                        <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#C6DCFF" Data="M35 38 L91 13 145 41 87 67Z"/>
+                                        <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#3878DD" Data="M87 67 L145 41 V106 L87 132Z"/>
+                                        <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#F8FCFF" Data="M35 38 L87 67 V132 L35 104Z"/>
+                                        <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#C5DDFF" Data="M35 80 L87 108 145 82 V103 L87 130 35 102Z M35 59 L87 87 145 61 V82 L87 109 35 81Z M35 38 L87 66 145 40 V61 L87 88 35 60Z"/>
+                                        <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#F5FBFF" Data="M35 80 L87 108 V130 L35 102Z M35 59 L87 87 V109 L35 81Z M35 38 L87 66 V88 L35 60Z"/>
+                                        <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#77A6ED" Data="M87 66 L145 40 V61 L87 88Z M87 88 L145 61 V82 L87 109Z M87 109 L145 82 V103 L87 130Z"/>
+                                        <Path Stroke="#16539F" StrokeThickness="3" Data="M57 61 L76 71 M57 82 L76 92 M57 103 L76 113"/>
+                                        <Path Stroke="#16539F" StrokeThickness="2.5" Fill="#EEF7FF" Data="M35 38 L91 13 145 40 87 66Z"/>
+                                        <Path Stroke="#2365C4" StrokeThickness="3.5" Data="M70 38 L87 29 111 41 M70 38 L88 47"/>
+                                        <Path Fill="#2365C4" Data="M65 38 a5 3.5 0 1 0 10 0 a5 3.5 0 1 0 -10 0 M106 41 a5 3.5 0 1 0 10 0 a5 3.5 0 1 0 -10 0 M83 47 a5 3.5 0 1 0 10 0 a5 3.5 0 1 0 -10 0"/>
+                                        <Path Stroke="#078474" StrokeThickness="5" Data="M46 55 l1 0.5 M46 76 l1 .5 M46 97 l1 .5"/>
+                                        <Path x:Name="OutArrow" Stroke="#2169CE" StrokeThickness="3.4" Data="M159 76 L214 76 M204 66 L214 76 204 86"/>
+                                        <Path x:Name="InArrow" Stroke="#2169CE" StrokeThickness="3.4" Data="M159 76 L214 76 M169 66 L159 76 169 86" IsVisible="False"/>
+                                        <Path Fill="#B6F3E6" Stroke="#0D685E" StrokeThickness="2.4" Data="M236 84 L297 54 331 72 V92 Q331 98 324 101 L272 127 Q266 130 260 127 L236 115 Q230 112 230 107 V94 Q230 87 236 84Z"/>
+                                        <Path Fill="#41BBA4" Stroke="#0D685E" StrokeThickness="2.4" Data="M266 107 L331 75 V92 Q331 98 324 101 L272 127 Q269 129 266 129Z"/>
+                                        <Path Fill="#D2FAEE" Stroke="#0D685E" StrokeThickness="2.4" Data="M236 84 L297 54 331 72 270 104 Q266 107 260 104 L235 92 Q228 88 236 84Z"/>
+                                        <Path Stroke="#0D685E" StrokeThickness="3.5" Data="M249 88 L260 93"/>
+                                        <Path Fill="#DDEBF5" Stroke="#254C70" StrokeThickness="2.4" Data="M298 55 L322 43 350 57 V72 L330 82 V72Z"/>
+                                        <Path Fill="#FAFDFF" Stroke="#254C70" StrokeThickness="2.4" Data="M298 55 L321 43 350 57 327 69Z"/>
+                                        <Path Stroke="#254C70" StrokeThickness="3.6" Data="M317 54 L321 52 M328 60 L332 58"/>
+                                        <Path Stroke="#078474" StrokeThickness="2.5" Data="M266 78 L286 68 M278 76 L283 79 291 75"/>
+                                        <Path Stroke="#078474" StrokeThickness="5" Data="M265 78h1 M287 68h1 M292 75h1"/>
+                                    </Canvas>
+                                </Viewbox>
+                                <TextBlock x:Name="WelcomeHeading" Text="从本地仓库出发" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,9"/>
+                                <TextBlock x:Name="WelcomeBody" Text="选择仓库后，在这里核对分支、提交数量和最近的变更。" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="24"/>
+                                <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Margin="0,24,0,0" Padding="0,20,0,0">
+                                    <StackPanel>
+                                        <TextBlock x:Name="StepsTitle" Text="第一次同步" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="25"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" MinHeight="37"/>
+                                                <RowDefinition Height="Auto" MinHeight="37"/>
+                                                <RowDefinition Height="Auto" MinHeight="37"/>
+                                            </Grid.RowDefinitions>
+                                            <Rectangle Width="1" Fill="#9CB6D5" Grid.RowSpan="2" VerticalAlignment="Stretch" Margin="0,11,12,-11"/>
+                                            <Ellipse Fill="#2169CE" Width="9" Height="9" Margin="0,7,12,0" VerticalAlignment="Top"/>
+                                            <Ellipse Grid.Row="1" Fill="#2169CE" Width="9" Height="9" Margin="0,7,12,0" VerticalAlignment="Top"/>
+                                            <Ellipse Grid.Row="2" Fill="#078474" Width="9" Height="9" Margin="0,7,12,0" VerticalAlignment="Top"/>
+                                            <TextBlock x:Name="StepA" Grid.Column="1" Classes="hint" Text="将选定分支导出为完整包。"/>
+                                            <TextBlock x:Name="StepB" Grid.Row="1" Grid.Column="1" Classes="hint" Text="把同步包和校验文件一起带到另一台电脑。"/>
+                                            <TextBlock x:Name="StepC" Grid.Row="2" Grid.Column="1" Classes="hint" Text="选择「导入同步包」，还原到空文件夹。"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel x:Name="Summary" IsVisible="False">
+                                <TextBlock x:Name="ReviewTitle" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,9" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="ReviewDetails" Classes="hint"/>
+                                <TextBlock x:Name="CheckStatus" Foreground="{StaticResource Teal}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                                <Button x:Name="Reveal" Classes="light" Content="打开所在文件夹" Click="RevealClick" HorizontalAlignment="Left" Margin="-9,5,0,0" IsVisible="False"/>
+                                <TextBlock x:Name="ListTitle" FontWeight="SemiBold" Margin="0,24,0,10"/>
+                                <ItemsControl x:Name="CommitList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="core:Revision">
+                                            <Border BorderBrush="#D8E3EE" BorderThickness="0,1,0,0" Padding="0,10,0,11">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Subject}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Subject}" FontWeight="SemiBold"/>
+                                                    <DockPanel Margin="0,5,0,0">
+                                                        <TextBlock Text="{Binding Short}" FontSize="13" Foreground="{StaticResource Blue}" FontFamily="DejaVu Sans Mono, monospace" VerticalAlignment="Center" ToolTip.Tip="{Binding Id}"/>
+                                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Date}" FontSize="12" Foreground="{StaticResource Muted}" Margin="10,0,0,0"/>
+                                                        <TextBlock Text="{Binding Author}" TextTrimming="CharacterEllipsis" FontSize="12" Margin="12,0,0,0" Foreground="{StaticResource Muted}"/>
+                                                    </DockPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+        <Border Grid.Row="2" BorderBrush="#DCE4ED" BorderThickness="0,1,0,0" Background="#FBFCFE">
+            <Grid>
+                <ProgressBar x:Name="BusyBar" Height="3" IsVisible="False" IsIndeterminate="True" Foreground="{StaticResource Blue}" VerticalAlignment="Top" BorderThickness="0"/>
+                <DockPanel Margin="25,6,26,6" MinHeight="29">
+                    <TextBlock x:Name="VersionLabel" DockPanel.Dock="Right" Foreground="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center" Margin="13,0,0,0"/>
+                    <Button x:Name="Stop" DockPanel.Dock="Right" Classes="light" Content="取消" IsVisible="False" Click="CancelClick"/>
+                    <Button x:Name="DetailButton" DockPanel.Dock="Right" Classes="light" Content="查看详情" IsVisible="False" Click="DetailClick"/>
+                    <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{StaticResource Teal}" Margin="0,0,10,0"/>
+                    <TextBlock x:Name="StatusText" Text="离线运行" Foreground="{StaticResource Muted}" VerticalAlignment="Center" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
